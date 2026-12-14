@@ -38,7 +38,7 @@ uint8_t fallbackMode = DEFAULT_FALLBACK_MODE;
 fallbackMode = DEFAULT_FALLBACK_MODE;
 ```
 
-Leave the renderer condition `if (fallbackMode == CHRISTMAS_FALLBACK_MODE)` unchanged. Recompile and upload your customized sketch following [the build guide](BUILD.md#arduino-uno), keeping a known-good firmware image for recovery. Check startup, host takeover and the return to the chosen effect after about two seconds without frames. The customized firmware has a different HEX from the reference build; the reference hashes and measurements below do not certify a modified build.
+Leave the renderer condition `if (fallbackMode == CHRISTMAS_FALLBACK_MODE)` unchanged. Recompile and upload your customized sketch following [the build guide](BUILD.md#arduino-uno), keeping a known-good firmware image for recovery. Check startup, host takeover and the return to the chosen effect after about two seconds without frames. The customized firmware has a different HEX from the reference build; the original measurements do not certify a modified build.
 
 ### Add a custom animation
 

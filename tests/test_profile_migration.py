@@ -9,8 +9,8 @@ class ProfileMigrationTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.base = Path(tmp.name)
-        self.new, self.old = profile_paths({"LOCALAPPDATA": tmp.name})
+        self.base = Path(tmp.name).resolve()
+        self.new, self.old = profile_paths({"LOCALAPPDATA": str(self.base)})
         self.old.mkdir()
 
     def test_byte_exact_and_idempotent(self):

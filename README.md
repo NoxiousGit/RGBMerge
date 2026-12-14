@@ -8,11 +8,9 @@
 
 RGBMerge synchronizes RGB and ARGB lighting across a keyboard, mouse, motherboard, RAM, compatible ARGB controllers, fans, coolers and Arduino-driven LED strips. Eight lighting effects share one animation clock across the OpenRGB and Arduino outputs. It runs locally on Windows without an account, cloud services or telemetry.
 
-## [Windows downloads](https://github.com/NoxiousGit/RGBMerge/releases/latest)
+## [Download RGBMerge v1.0.2 for Windows x64](https://github.com/NoxiousGit/RGBMerge/releases/download/v1.0.2/RGBMerge-v1.0.2-Windows-x64.zip)
 
-**Windows 10 or 11, 64-bit.** The portable ZIP is still being tested. The current release provides source code and an optional Arduino kit. Neither archive contains the Windows app.
-
-When **RGBMerge-v1.0.2-Windows-x64.zip** is listed, choose it, right-click **Extract All**, open the extracted folder and double-click **RGBMerge.exe**. Python is included. If Windows reports a missing VCRUNTIME library, install the [Microsoft x64 runtime](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
+Windows 10 or 11 x64. Right-click **RGBMerge-v1.0.2-Windows-x64.zip**, choose **Extract All**, open the extracted folder and double-click **RGBMerge.exe**. Python is included. The executable is unsigned. If Windows reports a missing VCRUNTIME library, install the [Microsoft x64 runtime](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
 
 1. For PC lighting, open [OpenRGB](https://openrgb.org/), check that your devices appear and start its local SDK server on port 6742. Devices need Direct mode.
 2. Open RGBMerge from the notification area and select an effect. Closing the window keeps it running. Use **Quitter RGBMerge** to exit.

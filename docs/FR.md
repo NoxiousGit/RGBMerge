@@ -4,11 +4,9 @@
 
 RGBMerge synchronise les éclairages RGB et ARGB du clavier, de la souris, de la carte mère, de la RAM, des contrôleurs et zones ARGB compatibles (ventilateurs, watercooling, etc.) et des bandeaux LED pilotés par Arduino, avec une horloge d’animation commune. Les périphériques PC doivent être pris en charge par OpenRGB et proposer le mode Direct ; l’Arduino est piloté directement par RGBMerge. Les huit effets sont **Feu**, **Nature**, **Server Rack**, **Cyberpunk**, **Matrix**, **Arctic**, **Thermique CPU** et **Noël**. Noël associe rouge profond, vert sapin et scintillements dorés ou blanc chaud.
 
-## [Téléchargements Windows](https://github.com/NoxiousGit/RGBMerge/releases/latest)
+## [Télécharger RGBMerge v1.0.2 pour Windows x64](https://github.com/NoxiousGit/RGBMerge/releases/download/v1.0.2/RGBMerge-v1.0.2-Windows-x64.zip)
 
-Le portable est encore en validation. Les archives Sources et Arduino ne contiennent pas le logiciel Windows. L’Arduino est facultatif.
-
-Lorsque **RGBMerge-v1.0.2-Windows-x64.zip** sera disponible, choisissez **Extraire tout** puis ouvrez **RGBMerge.exe** dans le dossier extrait. Aucun Python à installer. Sélectionnez un effet depuis la fenêtre accessible près de l’horloge.
+Faites un clic droit sur **RGBMerge-v1.0.2-Windows-x64.zip**, choisissez **Extraire tout** puis ouvrez **RGBMerge.exe** dans le dossier extrait. Python est inclus. L’exécutable n’est pas signé. L’Arduino est facultatif. Sélectionnez un effet depuis la fenêtre accessible près de l’horloge.
 
 ## Installation et usage
 
@@ -16,7 +14,7 @@ Le portable vise Windows 10 ou 11 x64 avec le [runtime Microsoft Visual C++ v14 
 
 1. Pour les périphériques PC, installer OpenRGB séparément. Activer son SDK local sur 127.0.0.1:6742, vérifier que les contrôleurs sont détectés et régler le nombre de LED des zones dans OpenRGB.
 2. Pour le bandeau, suivre le [guide de compilation du firmware](BUILD.md). La liaison série et OpenRGB fonctionnent indépendamment.
-3. Avec les sources, installer Python Windows x64 avec Tcl/Tk, créer un environnement virtuel, installer requirements.txt et lancer RGBMerge.py. Le format Windows prévu est un ZIP à extraire puis à lancer avec RGBMerge.exe.
+3. Avec les sources, installer Python Windows x64 avec Tcl/Tk, créer un environnement virtuel, installer requirements.txt et lancer RGBMerge.py.
 
 La croix masque la fenêtre dans la zone de notification. Le menu de l’icône permet de rouvrir ou quitter. Le script set_startup.ps1 du paquet Windows ajoute un raccourci facultatif. L’option -Disable retire le raccourci.
 

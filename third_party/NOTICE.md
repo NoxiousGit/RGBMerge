@@ -9,6 +9,7 @@
 | [Pillow 13.0.0](https://pypi.org/project/pillow/13.0.0/) | MIT-CMU. Account for bundled wheel components and their notices and terms. The tray icon is drawn in code. |
 | [six 1.17.0](https://pypi.org/project/six/1.17.0/) | MIT. Transitive dependency of pystray. |
 | [CPython](https://www.python.org/downloads/release/python-31316/) and Tcl/Tk | PSF license and bundled component notices, including Tcl/Tk and other native runtime components. Windows supplies UCRT. Install the Microsoft VC++ v14 x64 runtime separately if needed. |
+| [zlib 1.4](https://zlib.net/) | zlib license. Rebuilt as zlib1.dll for Tcl and linked into the rebuilt CPython 3.13.16 core. The core uses unmodified CPython sources with a newer compression library. This is a project build. |
 | [PyInstaller](https://pyinstaller.org/en/stable/license.html) | GPL-2.0-or-later with the bootloader exception. Its build tools also include hooks-contrib, setuptools, packaging, altgraph, pefile and pywin32-ctypes. Determine which artifacts the bundle actually contains. |
 | [FastLED 3.5.0](https://github.com/FastLED/FastLED/tree/3.5.0) | MIT. Layered wave code draws on the Pacifica example by Mark Kriegsman and Mary Corey March. See [FastLED-MIT.txt](FastLED-MIT.txt). |
 | [Arduino AVR core](https://github.com/arduino/ArduinoCore-avr) / avr-libc | Arduino core components under LGPL, avr-libc with file-specific terms. Inspect linked objects and provide applicable source and relinking materials before distributing HEX. |

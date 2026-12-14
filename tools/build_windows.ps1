@@ -28,6 +28,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'License collection failed.' }
     Copy-Item -LiteralPath 'tools\wheels.sha256' -Destination (Join-Path $app 'BUILD-WHEELS.sha256')
     if (Test-Path -LiteralPath LICENSE) { Copy-Item -LiteralPath LICENSE -Destination $app }
+    & $Python tools/verify_native.py $app
+    if ($LASTEXITCODE -ne 0) { throw 'Native runtime check failed.' }
     Write-Output "Built $app. Complete the redistribution checklist in docs/BUILD.md before archiving."
 } finally {
     Pop-Location

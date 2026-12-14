@@ -2,7 +2,7 @@
 
 **One engine. Every light.**
 
-[![Verify RGBMerge](https://github.com/NoxiousGit/RGBMerge/actions/workflows/verify.yml/badge.svg)](https://github.com/NoxiousGit/RGBMerge/actions/workflows/verify.yml) · [v1.0.1 notes](docs/RELEASE-v1.0.1.md)
+[![Verify RGBMerge](https://github.com/NoxiousGit/RGBMerge/actions/workflows/verify.yml/badge.svg)](https://github.com/NoxiousGit/RGBMerge/actions/workflows/verify.yml) · [v1.0.2 notes](CHANGELOG.md)
 
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Noxious-434B56?logo=kofi&logoColor=FF5E5B)](https://ko-fi.com/noxiousdev)
 
@@ -12,7 +12,7 @@ RGBMerge synchronizes RGB and ARGB lighting across a keyboard, mouse, motherboar
 
 **Windows 10 or 11, 64-bit.** The portable ZIP is still being tested. The current release provides source code and an optional Arduino kit. Neither archive contains the Windows app.
 
-When **RGBMerge-v1.0.1-Windows-x64.zip** is listed, choose it, right-click **Extract All**, open the extracted folder and double-click **RGBMerge.exe**. Python is included. If Windows reports a missing VCRUNTIME library, install the [Microsoft x64 runtime](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
+When **RGBMerge-v1.0.2-Windows-x64.zip** is listed, choose it, right-click **Extract All**, open the extracted folder and double-click **RGBMerge.exe**. Python is included. If Windows reports a missing VCRUNTIME library, install the [Microsoft x64 runtime](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
 
 1. For PC lighting, open [OpenRGB](https://openrgb.org/), check that your devices appear and start its local SDK server on port 6742. Devices need Direct mode.
 2. Open RGBMerge from the notification area and select an effect. Closing the window keeps it running. Use **Quitter RGBMerge** to exit.

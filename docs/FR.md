@@ -8,7 +8,7 @@ RGBMerge synchronise les éclairages RGB et ARGB du clavier, de la souris, de la
 
 Le portable est encore en validation. Les archives Sources et Arduino ne contiennent pas le logiciel Windows. L’Arduino est facultatif.
 
-Lorsque **RGBMerge-v1.0.1-Windows-x64.zip** sera disponible, choisissez **Extraire tout** puis ouvrez **RGBMerge.exe** dans le dossier extrait. Aucun Python à installer. Sélectionnez un effet depuis la fenêtre accessible près de l’horloge.
+Lorsque **RGBMerge-v1.0.2-Windows-x64.zip** sera disponible, choisissez **Extraire tout** puis ouvrez **RGBMerge.exe** dans le dossier extrait. Aucun Python à installer. Sélectionnez un effet depuis la fenêtre accessible près de l’horloge.
 
 ## Installation et usage
 
@@ -46,7 +46,7 @@ La [matrice du README](../README.md#compatibility-and-limitations) distingue le 
 - Si le capteur CPU manque, vérifier les permissions du lecteur local. Arctic prend le relais en mode Thermique CPU.
 - Pour joindre un extrait de journal, masquer les chemins personnels, adresses privées et numéros de série.
 
-## Version 1.0.1
+## Version 1.0.2
 
 Cette publication fournit les sources sous [GPL-3.0-only](../LICENSE). Le portable peut être construit localement. Son ZIP s'extrait intégralement dans un dossier accessible en écriture. Lancez RGBMerge.exe. L'interpréteur est intégré. Fermez l'ancienne instance avant de réutiliser son profil ou de piloter les mêmes sorties. Pour un essai côte à côte, utilisez un dossier RGBMERGE_DATA_DIR distinct et des sorties différentes.
 

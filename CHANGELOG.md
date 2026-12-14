@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.2 — RGBMerge
+
+- Rebuild the Tcl compression library and CPython core with zlib 1.4.
+- Fix the README text encoding and test French labels in CI.
+- Preserve the eight effects, existing profiles and Uno protocol.
+
 ## v1.0.1 — RGBMerge
 
 - Rename the Windows app and import existing NoxxRGB settings and last mode without overwriting the originals.

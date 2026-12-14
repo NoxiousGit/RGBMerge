@@ -2,6 +2,8 @@
 
 ## Windows x64
 
+Use PowerShell 7.4+, Visual Studio C++ x64 tools with the Windows SDK, Git and CMake. The native step builds zlib 1.4 from the SHA-256 pinned upstream tarball, then builds the freeze tool and python313.dll from the CPython 3.13.16 commit using these same sources. The packaging step replaces both runtime DLLs only in the output directory and checks imports, Tcl/Tk and both compression engines. The source interpreter is never overwritten. Use a fresh build directory for each build.
+
 Use official CPython 3.13.16 x64 with Tcl/Tk, a fresh checkout and a clean virtual environment. Record the upstream installer checksum and retain the exact wheelhouse.
 
     py -3.13 -m venv .venv
@@ -14,6 +16,7 @@ Use official CPython 3.13.16 x64 with Tcl/Tk, a fresh checkout and a clean virtu
     & $python -m pip install --only-binary=:all: --no-index --find-links wheelhouse -r requirements-build.txt
     & $python -m pip check
     & $python -m unittest discover -s tests -v
+    .\tools\build_native.ps1
     .\tools\build_windows.ps1 -Python $python
 
 Run a current pip-audit separately on both manifests and review advisories for the interpreter and frozen native libraries. Save resolved versions, wheel hashes and audit output with the release build.

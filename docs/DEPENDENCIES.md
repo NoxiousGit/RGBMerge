@@ -8,7 +8,7 @@ The internal release inventory maps every payload file to its component, version
 | Tcl/Tk | 8.6.15 | Tcl/Tk permissive notices. Bundled Tcl packages identify themselves in the tree. |
 | OpenSSL | Excluded | The portable omits the SSL and OpenSSL hash extensions. SHA-256 uses CPython’s built-in implementation. |
 | Expat used by pyexpat | 2.8.5 | MIT |
-| zlib | 1.3.1 | Zlib |
+| zlib | 1.4 | zlib license. Rebuilt for Tcl and the CPython core. PyInstaller 6.22.3 uses its own reduced 1.3.2 bootloader sources. |
 | libffi | 3.4.4 from the [CPython 3.13.16 build specification](https://github.com/python/cpython/blob/v3.13.16/PCbuild/python.props), ABI 8 | MIT |
 | Microsoft UCRT and API-set DLLs | Windows 10/11 | Supplied by Windows |
 | Microsoft Visual C++ runtime | v14 x64 | External Microsoft prerequisite |

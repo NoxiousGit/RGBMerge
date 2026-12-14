@@ -1,13 +1,13 @@
 # NoxxRGB
 
-NoxxRGB runs eight lighting effects on one clock across an Arduino LED strip and OpenRGB devices. It runs locally on Windows without an account, cloud services or telemetry.
+NoxxRGB synchronizes RGB and ARGB lighting across a keyboard, mouse, motherboard, RAM, compatible ARGB controllers and Arduino-driven LED strips. Eight lighting effects share one animation clock across the OpenRGB and Arduino outputs. It runs locally on Windows without an account, cloud services or telemetry.
 
-- **One animation across devices.** The reference Uno drove 150 WS2812B LEDs at up to 60 FPS over 1 Mbaud with ACK/CRC. OpenRGB ran near 30 FPS. Each output reconnects independently.
-- **Christmas without a PC.** The Uno starts with fir green, red, gold and warm-white lights. It returns to that animation about two seconds after the host stream stops. The next complete frame gives control back to Windows.
+- **One animation across devices.** The reference Uno drove 150 WS2812B LEDs at up to 60 FPS over 1 Mbaud with ACK/CRC. OpenRGB ran near 30 FPS. Each output reconnects independently. PC peripherals and ARGB zones must be supported by OpenRGB and expose Direct mode; Arduino strips are driven directly by NoxxRGB.
+- **Customizable standalone Arduino fallback.** Choose which built-in autonomous effect runs when the Uno powers up or the PC stops sending frames. Christmas is the v1.0.0 default, but Fire, Nature, Server Rack, Cyberpunk and Matrix are also available. You can change the permanent default in the firmware, or implement your own effect in the open-source sketch. The next complete host frame returns control to Windows. See [how to customize the fallback](docs/NOEL-UNO.md#choosing-your-own-standalone-fallback).
 - **Lightweight desktop app.** A 12-second Christmas benchmark with simulated outputs used 1.95% of one logical CPU and 34.06 MiB of resident memory. Hardware and driver overhead varies.
 - **Windows tray and portable build.** Hide the window, keep the lighting running and optionally start at login. Version 1.0.0 ships as source. You can build the portable folder locally.
 
-[Documentation française](docs/FR.md) · [Autonomous Christmas](docs/NOEL-UNO.md) · [Windows and firmware builds](docs/BUILD.md) · [Third-party notices](third_party/NOTICE.md)
+[Documentation française](docs/FR.md) · [Arduino standalone effects and fallback](docs/NOEL-UNO.md) · [Windows and firmware builds](docs/BUILD.md) · [Third-party notices](third_party/NOTICE.md)
 
 | Effect | Description |
 | --- | --- |

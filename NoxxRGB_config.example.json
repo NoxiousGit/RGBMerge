@@ -1,0 +1,21 @@
+{
+  "openrgb_host": "127.0.0.1",
+  "openrgb_port": 6742,
+  "extra_device_contains": ["*"],
+  "openrgb_hotplug_rescan": false,
+  "pf360_device_contains": "",
+  "pf360_zone_contains": "",
+  "pf360_leds": 8,
+  "arduino_port": "",
+  "arduino_vid": "2341",
+  "arduino_pid": "0043",
+  "arduino_serial_number": "",
+  "arduino_leds": 150,
+  "arduino_baud": 1000000,
+  "simulation_fps": 120,
+  "arduino_fps": 60,
+  "openrgb_fps": 30,
+  "default_mode": 5,
+  "razer_blue_failed_keys": {"keys": []},
+  "temperature_reactive": {"enabled": true}
+}

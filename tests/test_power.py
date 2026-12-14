@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from NoxxRGB_Sync import OpenRGBBridge
+from RGBMerge import OpenRGBBridge
 from noxx_power import (PowerState, WindowsPowerMonitor, EffectClock, PBT_APMSUSPEND,
                         PBT_APMRESUMEAUTOMATIC, PBT_APMRESUMESUSPEND)
 from noxx_runtime import LatestFrame, OpenRGBWorker, OutputWorker
@@ -148,7 +148,7 @@ class PowerTests(unittest.TestCase):
         d = NS(leds=[None]*4, set_colors=lambda colors, fast:writes.append(colors))
         bridge = OpenRGBBridge(); bridge.client = NS(timeout=2)
         bridge.pf_device = d; bridge.razer_blackout = True
-        with patch('NoxxRGB_Sync.time.perf_counter', return_value=0):
+        with patch('RGBMerge.time.perf_counter', return_value=0):
             bridge.blackout(.4)
         self.assertTrue(writes)
         self.assertTrue(all((c.red, c.green, c.blue) == (0,0,0) for c in writes[0]))

@@ -70,7 +70,7 @@ class LibreHardwareMonitorProvider:
         self.error = ""
 
     def _start(self):
-        exe = self.directory / "NoxxTemperature.exe"
+        exe = self.directory / "RGBMergeTemperature.exe"
         if not exe.exists():
             raise FileNotFoundError("Capteur local absent : lancer INSTALLER_TEMPERATURE.ps1")
         self.process = subprocess.Popen([str(exe)], cwd=self.directory, stdout=subprocess.PIPE,

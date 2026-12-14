@@ -1,6 +1,12 @@
 # Changelog
 
-## v1.0.0
+## v1.0.1 — RGBMerge
+
+- Rename the Windows app and import existing NoxxRGB settings and last mode without overwriting the originals.
+- Synchronize the reconnection test with the actual frame sent on the second connection.
+- Keep the Uno protocol unchanged. No firmware update is required.
+
+## v1.0.0 — NoxxRGB
 
 - Eight synchronized effects, including Christmas.
 - Arduino Uno autonomous Christmas at startup and after the host stream stops.

@@ -1,6 +1,6 @@
 # Windows x64 payload dependencies
 
-The inventory accompanying the portable ZIP maps every payload file to its component, version or provenance status, applicable notices and SHA-256. It also records PE machine, subsystem, timestamp and certificate-table size. The embedded inventory lists the PyInstaller CArchive, PYZ and standard-library ZIP separately. A certificate-table entry alone does not establish signature trust.
+The internal release inventory maps every payload file to its component, version or provenance status, applicable notices and SHA-256. It also records PE machine, subsystem, timestamp and certificate-table size. The embedded inventory lists the PyInstaller CArchive, PYZ and standard-library ZIP separately. A certificate-table entry alone does not establish signature trust.
 
 | Runtime component | Version | License or status |
 | --- | --- | --- |

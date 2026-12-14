@@ -5,7 +5,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $project = Split-Path -Parent $PSScriptRoot
 $work = Join-Path ([IO.Path]::GetTempPath()) ('noxx-firmware-' + [guid]::NewGuid())
-$name = 'NoxxRGB_OpenRGB_Hybrid_v2'
+$name = 'RGBMerge_OpenRGB_Hybrid_v2'
 $sketch = Join-Path $work $name
 New-Item -ItemType Directory -Path $sketch -Force | Out-Null
 New-Item -ItemType Directory -Path $Output -Force | Out-Null

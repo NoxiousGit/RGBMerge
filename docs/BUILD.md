@@ -1,4 +1,4 @@
-# Building NoxxRGB
+# Building RGBMerge
 
 ## Windows x64
 
@@ -18,7 +18,7 @@ Use official CPython 3.13.16 x64 with Tcl/Tk, a fresh checkout and a clean virtu
 
 Run a current pip-audit separately on both manifests and review advisories for the interpreter and frozen native libraries. Save resolved versions, wheel hashes and audit output with the release build.
 
-Use an extracted **one-directory ZIP**. Preserve the file tree, include the approved project license and provide the complete notices and corresponding sources required by GPL and LGPL. See the [redistribution checklist](../third_party/NOTICE.md). Package from dist/NoxxRGB with a reviewed file list. No installer is needed for the app or its optional login shortcut.
+Use an extracted **one-directory ZIP**. Preserve the file tree, include the approved project license and provide the complete notices and corresponding sources required by GPL and LGPL. See the [redistribution checklist](../third_party/NOTICE.md). Package from dist/RGBMerge with a reviewed file list. No installer is needed for the app or its optional login shortcut.
 
 Build twice in independent directories with the same verified wheels. Compare file lists and SHA-256 of every payload file. Inspect PE version resources, publisher signature, DLL and PYZ contents, embedded debug paths and package notices. Record the final ZIP hash. Keep the app unsigned until a signing identity is approved. Validate the extracted bundle on a clean Windows x64 VM without Python, including tray open/quit, a path with spaces, non-admin usage, unavailable hardware and optional shortcut removal.
 
@@ -31,13 +31,13 @@ Use a trusted Arduino CLI installation. Pin the core and FastLED to the referenc
     arduino-cli lib install FastLED@3.5.0
     .\tools\build_firmware.ps1
 
-Record the Arduino CLI and compiler versions. Compare the HEX from two independent builds with the same CLI, core and library. To upload from the IDE, place a copy of the sketch and both Christmas headers in a folder named after the sketch, select Arduino Uno and the correct port, then compile and upload. Keep your working firmware before uploading. NoxxRGB does not flash the board.
+Record the Arduino CLI and compiler versions. Compare the HEX from two independent builds with the same CLI, core and library. To upload from the IDE, place a copy of the sketch and both Christmas headers in a folder named after the sketch, select Arduino Uno and the correct port, then compile and upload. Keep your working firmware before uploading. RGBMerge does not flash the board.
 
 The reference sketch uses 150 WS2812B LEDs, GRB wire order and data pin D6. Match the host count to the sketch. Use a supply suitable for the strip and share ground with the Arduino. The sketch requests a nominal 800 mA FastLED cap. USB selection defaults to Uno VID/PID 2341:0043. Select a COM port or VID/PID for compatible adapters. The unmodified v1.0.0 Uno starts in autonomous Christmas and returns to it about two seconds after the last complete frame. M0 through M4 select a temporary local effect, and M7 selects Christmas. To choose a different permanent fallback (Fire, Nature, Server Rack, Cyberpunk, Matrix or Christmas), or implement a new autonomous animation, see [choosing your own standalone fallback](NOEL-UNO.md#choosing-your-own-standalone-fallback). These commands leave EEPROM intact. The board starts at 115200 and can negotiate 1 Mbaud with ACK/CRC on displayed frames. Arctic and CPU Thermal remain Windows-rendered.
 
 ## Optional CPU helper
 
-Obtain the upstream LibreHardwareMonitor 0.9.6 .NET Framework release from the official GitHub project. Place its matching library and runtime dependencies under temperature/lib. Run temperature/INSTALLER_TEMPERATURE.ps1 to build the helper. For a frozen app, put the helper and its private dependencies in a trusted directory and set temperature_helper_dir to that directory. Some CPU sensors require a separate driver and elevated access. Driver installation is independent of NoxxRGB.
+Obtain the upstream LibreHardwareMonitor 0.9.6 .NET Framework release from the official GitHub project. Place its matching library and runtime dependencies under temperature/lib. Run temperature/INSTALLER_TEMPERATURE.ps1 to build the helper. For a frozen app, put the helper and its private dependencies in a trusted directory and set temperature_helper_dir to that directory. Some CPU sensors require a separate driver and elevated access. Driver installation is independent of RGBMerge.
 
 ### Isolated Arduino CLI build on Linux or WSL
 
@@ -45,6 +45,6 @@ Install Arduino CLI 1.6.0 from the official release and run `bash tools/build_fi
 
 ## Windows runtime and LGPL recombination
 
-The portable uses the system UCRT and the [Microsoft Visual C++ v14 x64 runtime](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist). The packaging step omits local copies and unused OpenSSL extensions. NoxxRGB uses plain loopback TCP for the SDK and built-in SHA-256 for its instance lock. Retain these exclusions when reproducing the portable.
+The portable uses the system UCRT and the [Microsoft Visual C++ v14 x64 runtime](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist). The packaging step omits local copies and unused OpenSSL extensions. RGBMerge uses plain loopback TCP for the SDK and built-in SHA-256 for its instance lock. Retain these exclusions when reproducing the portable.
 
 To replace pystray, unpack the matching upstream archive from the corresponding sources ZIP. In the build environment above, install the modified pystray package using pip install --no-deps --force-reinstall followed by the path to its source directory or rebuilt wheel. Check the import location and rerun tools/build_windows.ps1 using that interpreter. Keep a compatible API and test opening and quitting from the notification area. The build script uses the environment as installed. Preserve recipients’ rights to modify and debug the library. The companion ZIP also contains the openrgb-python source. Both archives can be retrieved using tools/fetch_corresponding_sources.py.

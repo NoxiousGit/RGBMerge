@@ -1,4 +1,4 @@
-name: Verify NoxxRGB
+name: Verify RGBMerge
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read

@@ -13,7 +13,7 @@ labels: bug
 
 ## Environment
 
-- NoxxRGB version, Windows version and OpenRGB version (if applicable)
+- RGBMerge version, Windows version and OpenRGB version (if applicable)
 - Controller models, LED counts, and Arduino firmware version (if applicable)
 - Did it follow a mode change, a device reconnect, a server restart or a wake?
 

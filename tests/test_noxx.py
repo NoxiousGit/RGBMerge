@@ -12,7 +12,7 @@ from types import SimpleNamespace as NS
 import unittest
 from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from NoxxRGB_Sync import (CHRISTMAS_MODE, MODE_NAMES, EffectsEngine, CONFIG, OpenRGBBridge,
+from RGBMerge import (CHRISTMAS_MODE, MODE_NAMES, EffectsEngine, CONFIG, OpenRGBBridge,
                           resample, resample_christmas, fastled_typical_correction, sin16)
 from noxx_openrgb import SDKClient, RazerRecovery, TopologyChanged, identity, fingerprint
 from noxx_runtime import LatestFrame, OutputWorker, OpenRGBWorker, Runtime
@@ -282,7 +282,7 @@ class EffectTests(unittest.TestCase):
         for now, dt in [(0, 1/60), (7, .25), (120, 2), (3600, .1)]:
             phases = []
             for stamp in [now, now+dt]:
-                with patch('NoxxRGB_Sync.math.sin', wraps=math.sin) as sine:
+                with patch('RGBMerge.math.sin', wraps=math.sin) as sine:
                     engine.arctic(stamp)
                 phases.append([call.args[0] for call in sine.call_args_list])
             channels = len(phases[0]) // engine.n
@@ -305,7 +305,7 @@ class EffectTests(unittest.TestCase):
                 phases = []
                 frames = []
                 for stamp, step in [(now, .02), (now+dt, dt)]:
-                    with patch('NoxxRGB_Sync.sin16', wraps=sin16) as sine:
+                    with patch('RGBMerge.sin16', wraps=sin16) as sine:
                         frames.append(engine.frame(stamp, step, thermal))
                     phases.append([call.args[0] for call in sine.call_args_list])
                 self.assertEqual(len(phases[0]), 3*engine.n*2)
@@ -397,7 +397,7 @@ class RuntimeTests(unittest.TestCase):
                        NS(name='Aura Mainboard', leds=board.leds[8:])]
         writes = []
         board.set_colors = lambda frame, fast: writes.append([(c.red, c.green, c.blue) for c in frame])
-        with patch.object(bridge, 'ensure_direct'), patch('NoxxRGB_Sync.log'):
+        with patch.object(bridge, 'ensure_direct'), patch('RGBMerge.log'):
             worker = OpenRGBWorker(bridge, latest, threading.Event(), 30, lambda _: None, None, CONFIG)
             worker._bind([board])
         pf360 = fastled_typical_correction(resample_christmas(colors, 8))

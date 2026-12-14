@@ -7,7 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace as NS
 from unittest.mock import patch
 
-from NoxxRGB_Sync import DEFAULT_CONFIG, NoxxApp, OpenRGBBridge, load_json, resample
+from RGBMerge import DEFAULT_CONFIG, RGBMergeApp, OpenRGBBridge, load_json, resample
 from noxx_openrgb import RazerRecovery, SDKClient
 from noxx_runtime import LatestFrame, OpenRGBWorker, OutputWorker
 from noxx_serial import SerialOutput
@@ -51,7 +51,7 @@ class ReleaseRegressionTests(unittest.TestCase):
     def test_old_sdk_reconnect_can_continue_with_inventory(self):
         bridge = OpenRGBBridge(DEFAULT_CONFIG)
         sdk = NS(_protocol_version=4)
-        with patch("NoxxRGB_Sync.SDKClient", return_value=sdk):
+        with patch("RGBMerge.SDKClient", return_value=sdk):
             sdk.send_packet = lambda _: self.fail("SDK v4 rescan")
             sdk.disconnect = lambda: None
             self.assertEqual(bridge.request_server_rescan(), 4)
@@ -99,7 +99,7 @@ class ReleaseRegressionTests(unittest.TestCase):
         self.assertEqual(worker.metrics.snapshot()["errors"], 2)
 
     def test_window_can_quit_without_working_tray(self):
-        app = NoxxApp.__new__(NoxxApp)
+        app = RGBMergeApp.__new__(RGBMergeApp)
         app.tray_icon = NS(visible=False)
         app.close = lambda: self.assertFalse(app.tray_icon.visible)
         with patch.object(app, "close", wraps=app.close) as close:

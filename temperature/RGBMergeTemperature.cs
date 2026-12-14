@@ -5,8 +5,8 @@ using System.Globalization;
 using System.Threading;
 using LibreHardwareMonitor.Hardware;
 
-// stdout is a private JSON-lines pipe to NoxxRGB. No web server, WMI or GUI.
-internal static class NoxxTemperature {
+// stdout is a private JSON-lines pipe to RGBMerge. No web server, WMI or GUI.
+internal static class RGBMergeTemperature {
     static string Quote(string s) {
         return "\"" + (s ?? "").Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\r", " ").Replace("\n", " ") + "\"";
     }

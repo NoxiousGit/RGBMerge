@@ -6,7 +6,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from NoxxRGB_Sync import CHRISTMAS_PALETTE, EffectsEngine
+from RGBMerge import CHRISTMAS_PALETTE, EffectsEngine
 
 SKETCH = ROOT
 

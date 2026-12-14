@@ -16,9 +16,12 @@ wheelhouse/
 *.log*
 *.tmp
 .env*
-NoxxRGB_config.json
-NoxxRGB_state.json
+RGBMerge_config.json
+RGBMerge_state.json
 backups/
 reports/
 temperature/lib/
 !tools/wheels.sha256
+
+NoxxRGB_config.json
+NoxxRGB_state.json

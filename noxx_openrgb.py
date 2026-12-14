@@ -42,7 +42,7 @@ class SDKClient:
     reads after DEVICE_LIST_UPDATED. This adapter handles fragmentation, EOF,
     deadlines and notifications explicitly, while retaining its Device/mappings.
     """
-    def __init__(self, host, port, name="NoxxRGB Sync", protocol=4, timeout=2.0, io_guard=None):
+    def __init__(self, host, port, name="RGBMerge", protocol=4, timeout=2.0, io_guard=None):
         self.io_guard = io_guard
         self.sock = socket.create_connection((host, int(port)), timeout=timeout)
         self.timeout = timeout

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# NoxxRGB Sync
+# RGBMerge
 # Effets sur un seul champ temporel.
 # Layered waves draw on FastLED's Pacifica example. See third_party/FastLED-MIT.txt.
 # Arduino : liaison série Adalight directe. Autres périphériques : SDK OpenRGB.
@@ -52,12 +52,46 @@ except ImportError:
     )
 
 APP_DIR = Path(sys.executable if getattr(sys, "frozen", False) else __file__).resolve().parent
-DATA_DIR = Path(os.environ["NOXXRGB_DATA_DIR"]).expanduser().resolve() if os.environ.get(
-    "NOXXRGB_DATA_DIR") else Path(os.environ.get("LOCALAPPDATA", Path.home())) / "NoxxRGB"
-CONFIG_PATH = DATA_DIR / "NoxxRGB_config.json"
-STATE_PATH = DATA_DIR / "NoxxRGB_state.json"
-LOG_PATH = DATA_DIR / "NoxxRGB.log"
-LOGGER = logging.getLogger("noxxrgb")
+def profile_paths(env):
+    base = Path(env.get("LOCALAPPDATA", Path.home()))
+    custom = env.get("RGBMERGE_DATA_DIR") or env.get("NOXXRGB_DATA_DIR")
+    if custom:
+        directory = Path(custom).expanduser().resolve()
+        return directory, directory
+    return base / "RGBMerge", base / "NoxxRGB"
+
+
+def migrate_profile(directory, legacy):
+    """Import missing files only, under the single-instance lock on Windows."""
+    import tempfile
+    directory.mkdir(parents=True, exist_ok=True)
+    for suffix in ("config.json", "state.json"):
+        target = directory / ("RGBMerge_" + suffix)
+        source = legacy / ("NoxxRGB_" + suffix)
+        if target.exists() or not source.is_file():
+            continue
+        raw = source.read_bytes()
+        if not isinstance(json.loads(raw.decode("utf-8-sig")), dict):
+            raise ValueError(f"Profil invalide : {source}")
+        with tempfile.NamedTemporaryFile(dir=directory, delete=False) as temp:
+            path = Path(temp.name)
+        try:
+            path.write_bytes(raw)
+            if os.name == "nt":
+                path.rename(target)  # Windows refuses an existing destination.
+            else:
+                os.link(path, target)
+        except FileExistsError:
+            pass
+        finally:
+            path.unlink(missing_ok=True)
+
+
+DATA_DIR, LEGACY_DIR = profile_paths(os.environ)
+CONFIG_PATH = DATA_DIR / "RGBMerge_config.json"
+STATE_PATH = DATA_DIR / "RGBMerge_state.json"
+LOG_PATH = DATA_DIR / "RGBMerge.log"
+LOGGER = logging.getLogger("rgbmerge")
 LOGGER.addHandler(logging.NullHandler())
 
 CHRISTMAS_MODE = 7
@@ -151,11 +185,16 @@ def save_json(path, data):
         log(f"Sauvegarde impossible: {exc}")
 
 
-CONFIG = load_json(CONFIG_PATH, DEFAULT_CONFIG)
-if CONFIG["default_mode"] not in MODE_NAMES:
-    CONFIG["default_mode"] = DEFAULT_CONFIG["default_mode"]
-if not 1 <= CONFIG["arduino_leds"] <= 4096:
-    CONFIG["arduino_leds"] = DEFAULT_CONFIG["arduino_leds"]
+def read_config():
+    CONFIG = load_json(CONFIG_PATH, DEFAULT_CONFIG)
+    if CONFIG["default_mode"] not in MODE_NAMES:
+        CONFIG["default_mode"] = DEFAULT_CONFIG["default_mode"]
+    if not 1 <= CONFIG["arduino_leds"] <= 4096:
+        CONFIG["arduino_leds"] = DEFAULT_CONFIG["arduino_leds"]
+    return CONFIG
+
+
+CONFIG = dict(DEFAULT_CONFIG) if __name__ == "__main__" else read_config()
 
 
 def clamp8(v):
@@ -691,7 +730,7 @@ class OpenRGBBridge:
 
     def request_server_rescan(self):
         client = SDKClient(self.config['openrgb_host'], self.config['openrgb_port'],
-                           'NoxxRGB recovery', protocol=5, io_guard=getattr(self, 'io_guard', None))
+                           'RGBMerge recovery', protocol=5, io_guard=getattr(self, 'io_guard', None))
         try:
             if client._protocol_version < 5:
                 return client._protocol_version
@@ -922,11 +961,11 @@ class OpenRGBBridge:
             )
 
 
-class NoxxApp:
+class RGBMergeApp:
     def __init__(self, start_in_tray=False):
         self.start_in_tray = bool(start_in_tray)
         self.root = tk.Tk()
-        self.root.title("NoxxRGB Sync")
+        self.root.title("RGBMerge")
         self.root.resizable(False, False)
 
         state = load_json(STATE_PATH, {"mode": int(CONFIG["default_mode"])})
@@ -963,7 +1002,7 @@ class NoxxApp:
         self.start_tray()
 
         # Au démarrage Windows, --tray évite d'afficher la fenêtre :
-        # NoxxRGB démarre directement dans la zone de notification.
+        # RGBMerge démarre directement dans la zone de notification.
         if self.start_in_tray:
             self.root.iconify()
             self.root.after(100, self.finish_tray_start, 20)
@@ -980,7 +1019,7 @@ class NoxxApp:
         main = ttk.Frame(self.root, padding=12)
         main.grid(row=0, column=0, sticky="nsew")
 
-        ttk.Label(main, text="NoxxRGB Sync", font=("Segoe UI", 13, "bold")).grid(
+        ttk.Label(main, text="RGBMerge", font=("Segoe UI", 13, "bold")).grid(
             row=0, column=0, columnspan=5, pady=(0, 8)
         )
 
@@ -1025,7 +1064,7 @@ class NoxxApp:
 
         ttk.Label(
             main,
-            text="Le bandeau repasse automatiquement sur son mode Arduino si NoxxRGB s'arrête."
+            text="Le bandeau repasse automatiquement sur son mode Arduino si RGBMerge s'arrête."
         ).grid(row=7, column=0, columnspan=5, pady=(10, 0))
 
     def set_status(self, text):
@@ -1080,7 +1119,7 @@ class NoxxApp:
         img = Image.new("RGBA", (size, size), (20, 20, 24, 255))
         draw = ImageDraw.Draw(img)
 
-        # Icône simple NoxxRGB : anneau RGB + centre sombre.
+        # Icône simple RGBMerge : anneau RGB + centre sombre.
         draw.ellipse((6, 6, 58, 58), fill=(35, 35, 42, 255), outline=(180, 180, 200, 255), width=2)
         draw.arc((10, 10, 54, 54), start=200, end=320, fill=(255, 0, 150, 255), width=6)
         draw.arc((10, 10, 54, 54), start=320, end=80, fill=(0, 200, 255, 255), width=6)
@@ -1096,10 +1135,10 @@ class NoxxApp:
 
         image = self.make_tray_image()
         menu = pystray.Menu(
-            pystray.MenuItem("Ouvrir NoxxRGB", self.tray_show, default=True),
-            pystray.MenuItem("Quitter NoxxRGB", self.tray_quit)
+            pystray.MenuItem("Ouvrir RGBMerge", self.tray_show, default=True),
+            pystray.MenuItem("Quitter RGBMerge", self.tray_quit)
         )
-        self.tray_icon = pystray.Icon("NoxxRGB", image, "NoxxRGB Sync", menu)
+        self.tray_icon = pystray.Icon("RGBMerge", image, "RGBMerge", menu)
 
         self.tray_thread = threading.Thread(
             target=self.run_tray,
@@ -1121,7 +1160,7 @@ class NoxxApp:
 
     def hide_to_tray(self):
         # Le bouton X ne quitte plus : il masque l'interface et laisse
-        # NoxxRGB tourner dans la zone de notification.
+        # RGBMerge tourner dans la zone de notification.
         if self.tray_icon is not None and self.tray_icon.visible:
             self.root.withdraw()
         else:
@@ -1158,7 +1197,7 @@ class NoxxApp:
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="NoxxRGB Sync")
+    parser = argparse.ArgumentParser(description="RGBMerge")
     parser.add_argument(
         "--tray",
         action="store_true",
@@ -1174,19 +1213,20 @@ if __name__ == "__main__":
         kernel32.CreateMutexW.argtypes = [wintypes.LPVOID, wintypes.BOOL, wintypes.LPCWSTR]
         kernel32.CreateMutexW.restype = wintypes.HANDLE
         kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
-        name = 'Local\\NoxxRGB_' + hashlib.sha256(str(DATA_DIR).casefold().encode()).hexdigest()[:16]
+        name = 'Local\\NoxxRGB_' + hashlib.sha256(str(LEGACY_DIR).casefold().encode()).hexdigest()[:16]
         mutex = kernel32.CreateMutexW(None, False, name)
         if ctypes.get_last_error() == 183:
             kernel32.CloseHandle(mutex)
-            raise SystemExit('NoxxRGB est déjà lancé pour ce projet.')
+            raise SystemExit('RGBMerge est déjà lancé pour ce projet.')
         if not mutex:
             raise ctypes.WinError(ctypes.get_last_error())
         atexit.register(kernel32.CloseHandle, mutex)
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    migrate_profile(DATA_DIR, LEGACY_DIR)
+    CONFIG.update(read_config())
     LOGGER.setLevel(logging.INFO)
     LOGGER.propagate = False
     LOGGER.addHandler(RotatingFileHandler(
         LOG_PATH, maxBytes=2 * 1024 * 1024, backupCount=2, encoding="utf-8"))
     if not CONFIG_PATH.exists():
         save_json(CONFIG_PATH, CONFIG)
-    NoxxApp(start_in_tray=args.tray).run()
+    RGBMergeApp(start_in_tray=args.tray).run()

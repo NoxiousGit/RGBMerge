@@ -1,0 +1,12 @@
+VSVersionInfo(
+ ffi=FixedFileInfo(filevers=(1,0,1,0), prodvers=(1,0,1,0), mask=63, flags=0, OS=0x40004, fileType=1, subtype=0, date=(0,0)),
+ kids=[StringFileInfo([StringTable('040904B0',[
+ StringStruct('CompanyName','NoxiousGit'),
+ StringStruct('FileDescription','RGBMerge - RGB and ARGB synchronization'),
+ StringStruct('FileVersion','1.0.1'),
+ StringStruct('InternalName','RGBMerge'),
+ StringStruct('LegalCopyright','Copyright 2026 NoxiousGit - GPL-3.0-only'),
+ StringStruct('OriginalFilename','RGBMerge.exe'),
+ StringStruct('ProductName','RGBMerge'),
+ StringStruct('ProductVersion','1.0.1')])]),
+ VarFileInfo([VarStruct('Translation',[1033,1200])])])

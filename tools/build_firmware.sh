@@ -7,7 +7,7 @@ trap 'rm -rf -- "$work"' EXIT
 export ARDUINO_DIRECTORIES_DATA="$work/data"
 export ARDUINO_DIRECTORIES_DOWNLOADS="$work/downloads"
 export ARDUINO_DIRECTORIES_USER="$work/user"
-name=NoxxRGB_OpenRGB_Hybrid_v2
+name=RGBMerge_OpenRGB_Hybrid_v2
 sketch="$work/$name"
 output=${1:-"$project/build/firmware"}
 mkdir -p "$sketch" "$output"

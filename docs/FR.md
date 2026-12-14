@@ -44,4 +44,4 @@ La validation physique de la veille, du réveil et du redémarrage reste à fair
 
 ## Soutenir le projet
 
-Si ce projet vous est utile, vous pouvez soutenir bénévolement son développement et sa maintenance sur [Ko-fi](https://ko-fi.com/noxiousdev). Le soutien est entièrement facultatif et ne conditionne pas l’accès au projet.
+Les dons sur [Ko-fi](https://ko-fi.com/noxiousdev) soutiennent le développement et la maintenance. Ils sont facultatifs et ne donnent aucun accès exclusif au projet ni à du contenu propriétaire.

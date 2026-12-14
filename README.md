@@ -1,6 +1,8 @@
 # NoxxRGB
 
-NoxxRGB synchronizes RGB and ARGB lighting across a keyboard, mouse, motherboard, RAM, compatible ARGB controllers and Arduino-driven LED strips. Eight lighting effects share one animation clock across the OpenRGB and Arduino outputs. It runs locally on Windows without an account, cloud services or telemetry.
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Noxious-434B56?logo=kofi&logoColor=FF5E5B)](https://ko-fi.com/noxiousdev)
+
+NoxxRGB synchronizes RGB and ARGB lighting across a keyboard, mouse, motherboard, RAM, compatible ARGB controllers, fans, coolers and Arduino-driven LED strips. Eight lighting effects share one animation clock across the OpenRGB and Arduino outputs. It runs locally on Windows without an account, cloud services or telemetry.
 
 - **One animation across devices.** The reference Uno drove 150 WS2812B LEDs at up to 60 FPS over 1 Mbaud with ACK/CRC. OpenRGB ran near 30 FPS. Each output reconnects independently. PC peripherals and ARGB zones must be supported by OpenRGB and expose Direct mode; Arduino strips are driven directly by NoxxRGB.
 - **Customizable standalone Arduino fallback.** Choose which built-in autonomous effect runs when the Uno powers up or the PC stops sending frames. Christmas is the v1.0.0 default, but Fire, Nature, Server Rack, Cyberpunk and Matrix are also available. You can change the permanent default in the firmware, or implement your own effect in the open-source sketch. The next complete host frame returns control to Windows. See [how to customize the fallback](docs/NOEL-UNO.md#choosing-your-own-standalone-fallback).
@@ -71,4 +73,4 @@ Copyright © 2026 NoxiousGit. NoxxRGB is licensed under the [GNU General Public 
 
 ## Support the project
 
-If you find this project useful, you can support its development and maintenance on [Ko-fi](https://ko-fi.com/noxiousdev). Support is entirely optional and does not restrict access to the project.
+[Ko-fi donations](https://ko-fi.com/noxiousdev) help fund development and maintenance. Donations are optional. Access to the project is the same for everyone, and donations do not include proprietary content.

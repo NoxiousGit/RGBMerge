@@ -427,18 +427,40 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(bridge.frames,[((100,0,0),)])
         self.assertEqual(worker.last_sequence,100)
     def test_reconnect_worker_and_current_frame(self):
-        bridge=MockBridge();latest=LatestFrame();stop=threading.Event()
-        worker=OutputWorker(bridge,latest,stop,120,lambda _:None)
-        latest.publish(1,0,[(1,2,3)])
-        thread=threading.Thread(target=worker.run);thread.start()
-        deadline=time.perf_counter()+1
-        while not bridge.frames and time.perf_counter()<deadline:time.sleep(.01)
-        worker.reconnect.set();latest.publish(2,1,[(100,42,0)])
-        deadline=time.perf_counter()+1
-        while bridge.connections<2 and time.perf_counter()<deadline:time.sleep(.01)
-        stop.set();thread.join(1)
-        self.assertEqual(bridge.connections,2);self.assertFalse(thread.is_alive())
-        self.assertEqual(bridge.frames[-1],((100,42,0),))
+        first_sent = threading.Event()
+        current_sent = threading.Event()
+
+        class RecordingBridge(MockBridge):
+            def push(self, frame):
+                size = super().push(frame)
+                if self.connections == 1:
+                    first_sent.set()
+                elif self.connections == 2 and self.frames[-1] == ((100,42,0),):
+                    current_sent.set()
+                return size
+
+        bridge = RecordingBridge()
+        latest = LatestFrame()
+        stop = threading.Event()
+        worker = OutputWorker(bridge, latest, stop, 120, lambda _: None)
+        latest.publish(1, 0, [(1,2,3)])
+        thread = threading.Thread(target=worker.run)
+        thread.start()
+        try:
+            self.assertTrue(first_sent.wait(1), "Initial frame was not sent")
+            self.assertEqual(bridge.frames[0], ((1,2,3),))
+            worker.reconnect.set()
+            latest.publish(2, 1, [(100,42,0)])
+            # connect() may finish before the next permitted send deadline.
+            self.assertTrue(current_sent.wait(1), "Missing current frame on connection 2")
+        finally:
+            stop.set()
+            thread.join(1)
+        self.assertEqual(bridge.connections, 2)
+        self.assertFalse(thread.is_alive())
+        self.assertEqual(worker.failures, 0)
+        self.assertEqual(worker.last_sequence, 2)
+        self.assertEqual(bridge.frames[-1], ((100,42,0),))
     def test_simulation_continues_without_either_device(self):
         engine=EffectsEngine(20);engine.set_mode(5)
         provider=NS(read=lambda:None,close=lambda:None)

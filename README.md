@@ -68,3 +68,7 @@ The SDK v5 rescan affects all clients on the OpenRGB server. An older SDK can be
 ## License
 
 Copyright © 2026 NoxiousGit. NoxxRGB is licensed under the [GNU General Public License version 3 only](LICENSE) (SPDX identifier GPL-3.0-only). Third-party components retain their [own terms](third_party/NOTICE.md).
+
+## Support the project
+
+If you find this project useful, you can support its development and maintenance on [Ko-fi](https://ko-fi.com/noxiousdev). Support is entirely optional and does not restrict access to the project.

@@ -41,3 +41,7 @@ La [matrice du README](../README.md#compatibility-and-limitations) distingue le 
 Cette publication fournit les sources sous [GPL-3.0-only](../LICENSE). Le portable peut être construit localement. Son ZIP s'extrait intégralement dans un dossier accessible en écriture. Lancez NoxxRGB.exe. L'interpréteur est intégré. Fermez l'ancienne instance avant de réutiliser son profil ou de piloter les mêmes sorties. Pour un essai côte à côte, utilisez un dossier NOXXRGB_DATA_DIR distinct et des sorties différentes.
 
 La validation physique de la veille, du réveil et du redémarrage reste à faire pour cette version. L'archive livre le sketch Uno sous forme de source. Avec le firmware v1.0.0 non modifié, Noël tourne directement sur l’Uno au démarrage et après environ deux secondes sans trame complète. Dès qu’une trame complète est reçue, le PC reprend la main. M0 à M4 sélectionnent un effet local temporaire. M7 revient à Noël. L’EEPROM reste intacte. Le repli permanent est personnalisable dans le firmware comme expliqué plus haut.
+
+## Soutenir le projet
+
+Si ce projet vous est utile, vous pouvez soutenir bénévolement son développement et sa maintenance sur [Ko-fi](https://ko-fi.com/noxiousdev). Le soutien est entièrement facultatif et ne conditionne pas l’accès au projet.
